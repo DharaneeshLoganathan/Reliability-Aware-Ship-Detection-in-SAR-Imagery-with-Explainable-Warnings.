@@ -1,10 +1,6 @@
 # Reliability-Aware Ship Detection in SAR Imagery with Explainable Warnings
 
 **Team:** Dharaneesh Loganathan (Owner) & Ankith  
-**GitHub Repository:** https://github.com/DharaneeshLoganathan/Reliability-Aware-Ship-Detection-in-SAR-Imagery-with-Explainable-Warnings.  
-**Project Start:** 20 December 2026  
-**Demonstration:** 9 January 2027  
-**Manuscript Target:** 10 January 2027  
 **Proposed Journal Paper Title:** *Enhancement-Aware Reliability Estimation for SAR Ship Detection Using Prediction Consistency and Explainable Machine Learning*
 
 > 📘 **New here?** Read the complete beginner-friendly walkthrough covering every concept, dataset, command, experiment, timeline, and team task: **[docs/COMPLETE_STEP_BY_STEP_GUIDE.md](docs/COMPLETE_STEP_BY_STEP_GUIDE.md)**
