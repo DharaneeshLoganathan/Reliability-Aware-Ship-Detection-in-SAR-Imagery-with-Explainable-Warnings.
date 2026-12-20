@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Large datasets (track structure/README only)
+datasets/SSDD/*
+datasets/HRSID/*
+datasets/background/*
+datasets/processed/*
+!datasets/README.md
+!datasets/data.yaml
+
+# Trained model weights & large binaries
+models/*.pt
+models/*.pth
+models/*.onnx
+models/*.pkl
+models/*.joblib
+runs/
+*.pt
+
+# Generated heavy outputs
+results/predictions/*
+results/graphs/*.png
+results/graphs/*.pdf
+results/explanations/*
+!results/predictions/.gitkeep
+!results/metrics/.gitkeep
+!results/tables/.gitkeep
+!results/graphs/.gitkeep
+!results/explanations/.gitkeep
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

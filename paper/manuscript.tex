@@ -1,0 +1,104 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{Enhancement-Aware Reliability Estimation for SAR Ship Detection Using Prediction Consistency and Explainable Machine Learning}
+
+\author{Dharaneesh and Ankith%
+\thanks{Manuscript draft initiated on December 20, 2026. Target completion: January 10, 2027.}}
+
+\maketitle
+
+\begin{abstract}
+Deep-learning ship detectors applied to Synthetic Aperture Radar (SAR) imagery can produce high-confidence false positives under speckle, land/sea clutter, and unfamiliar imaging conditions. This paper investigates whether prediction consistency across multiple SAR image enhancement views (original, Lee Filter, CLAHE, and combined Lee+CLAHE) improves individual detection reliability estimation compared with conventional detector confidence alone. We couple a baseline YOLOv8n detector with image quality indicators, an Isolation Forest unfamiliarity score, a supervised Random Forest reliability estimator calibrated on held-out development data, and SHAP TreeExplainer explanations to produce actionable verification warnings. Experimental results on SSDD, external evaluation on HRSID, false-alarm analysis on 400 ship-free HRSID background images, and controlled synthetic degradations remain \textbf{TBD} until training and evaluation complete.
+\end{abstract}
+
+\begin{IEEEkeywords}
+SAR ship detection, reliability estimation, prediction consistency, confidence calibration, explainable AI, YOLOv8, SHAP.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{S}{ynthetic} Aperture Radar (SAR) provides all-weather, day-and-night maritime surveillance capability. However, multiplicative speckle noise, coastal clutter, and domain shifts between sensors or scenes can cause modern object detectors to generate overconfident false alarms.
+
+Our central research question is:
+\emph{Can detection consistency across different SAR image enhancement techniques improve the identification of incorrect ship detections compared with conventional confidence-based assessment?}
+
+\section{Related Work}
+Prior research spans five areas: (1) efficient YOLO-based SAR ship detection, (2) integrated SAR despeckling and detection \cite{chen2025despeckling}, (3) post-hoc detection correctness estimation such as MetaDetect \cite{schubert2021metadetect}, (4) localization quality estimation and uncertainty calibration such as YOSDet \cite{yosdet2026} and detector calibration studies \cite{huseljic2025calibration}, and (5) model-agnostic explainable AI for object detection \cite{lundberg2017shap}. Note: additional verification against the collected 2024--2026 literature survey (20 papers) should be added before submission.
+
+\section{Proposed Methodology}
+\subsection{Image Representation and Enhancement Views}
+We construct four spatially aligned versions of each SAR image: (i) original, (ii) Lee Filter ($5\times 5$ window) \cite{lee1980speckle}, (iii) CLAHE (clip limit $2.0$), and (iv) sequential Lee Filter + CLAHE. We explicitly note whether input benchmarks are normalized 8-bit display imagery rather than calibrated linear radar intensity ($\sigma^0$).
+
+\subsection{Enhancement-Aware Detection Consistency}
+Using the same frozen YOLOv8n detector with identical inference settings across all four views, we perform one-to-one bounding-box matching using the Hungarian algorithm with an Intersection over Union (IoU) threshold of $0.50$:
+\begin{equation}
+\mathrm{IoU}(A,B) = \frac{|A \cap B|}{|A \cup B|}, \qquad
+P = \frac{\text{Number of views detecting the ship}}{4}.
+\end{equation}
+We extract detection persistence $P$, confidence mean, confidence standard deviation, maximum confidence difference, mean IoU, normalized center displacement, relative box-area variation, and missing-detection indicators. Enhancement-only detections are tracked separately.
+
+\subsection{Unfamiliar-Condition Detection and Reliability Modeling}
+An Isolation Forest \cite{liu2008isolation} is fitted strictly on familiar training-split image quality indicators (brightness, contrast, entropy, local coefficient of variation, sharpness, and gradient magnitude). A Random Forest classifier \cite{breiman2001random} estimates detection correctness from detector confidence, image quality indicators, anomaly score, and consistency features. Post-hoc probability calibration (sigmoid vs.\ isotonic) and warning threshold selection are performed exclusively on an independent calibration split.
+
+\subsection{Explainable Warnings}
+SHAP TreeExplainer \cite{lundberg2017shap} attributes feature contributions to the \emph{raw} Random Forest output. Because calibration transforms the raw output into the displayed reliability probability, this distinction is documented alongside each warning. SHAP explains model behavior rather than the physical root cause of an error.
+
+\section{Experimental Setup}
+We evaluate on SSDD \cite{zhang2021ssdd} (primary training and testing, preserving the official test partition), HRSID \cite{wei2020hrsid} (external generalization without retraining), and 400 verified ship-free HRSID background images (false-alarm evaluation). Remaining SSDD development images are split into 70\% detector training, 10\% detector validation, 15\% reliability training, and 5\% reliability calibration.
+
+\section{Results}
+\subsection{Baseline and Enhancement Comparison}
+\begin{table}[h]
+\centering
+\caption{YOLOv8n Detection Performance Across Enhancement Views (SSDD Test)}
+\begin{tabular}{lcccc}
+\toprule
+Input Version & mAP50 & Recall & Precision & FP \\
+\midrule
+Original & TBD & TBD & TBD & TBD \\
+Lee Filter ($5\times 5$) & TBD & TBD & TBD & TBD \\
+CLAHE (clip=2.0) & TBD & TBD & TBD & TBD \\
+Lee + CLAHE & TBD & TBD & TBD & TBD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reliability Ablation Study}
+\begin{table}[h]
+\centering
+\caption{Reliability Model Comparison on Identical Held-Out SSDD Test Detections}
+\begin{tabular}{lccccc}
+\toprule
+Model & AUROC & AUPRC & Brier & ECE & AURC \\
+\midrule
+M1: Raw YOLO conf. & TBD & TBD & TBD & TBD & TBD \\
+M2: Calibrated conf. & TBD & TBD & TBD & TBD & TBD \\
+M3: Conf. + quality & TBD & TBD & TBD & TBD & TBD \\
+M4: M3 + Isolation Forest & TBD & TBD & TBD & TBD & TBD \\
+M5: M3 + Consistency & TBD & TBD & TBD & TBD & TBD \\
+M6: Complete Framework & TBD & TBD & TBD & TBD & TBD \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{External Generalization, Background False Alarms, and Cost}
+Results for HRSID external testing, 400 ship-free background images, controlled synthetic degradations, and computational cost overhead (four inference passes plus Random Forest and SHAP) are \textbf{TBD}.
+
+\section{Discussion}
+To be populated after genuine experimental results are generated. Consistent detections can still be false positives (e.g., bright coastal structures), and box-level reliability models cannot recover completely missed ships (false negatives).
+
+\section{Conclusion}
+To be finalized after experimental validation on January 7--10, 2027.
+
+\section*{Data and Code Availability}
+Source code, reproducible scripts, and configuration manifests are maintained in the project repository. SSDD and HRSID must be obtained from their official releases \cite{zhang2021ssdd,wei2020hrsid}.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}
