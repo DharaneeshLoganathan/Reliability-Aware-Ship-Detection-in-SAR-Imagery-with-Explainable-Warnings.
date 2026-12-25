@@ -1,0 +1,7 @@
+method,images,total_false_detections,flagged_false_detections,unflagged_false_detections,images_with_unflagged_false_detections,unflagged_image_false_alarm_rate
+raw_yolo,400,62,30,32,29,0.0725
+calibrated_yolo,400,62,30,32,29,0.0725
+random_forest,400,62,28,34,31,0.0775
+calibrated_rf,400,62,28,34,31,0.0775
+calibrated_yolo_plus_anomaly,400,62,29,33,30,0.075
+proposed_rf_plus_anomaly,400,62,28,34,31,0.0775

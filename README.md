@@ -5,6 +5,8 @@
 
 > 📘 **New here?** Read the complete beginner-friendly walkthrough covering every concept, dataset, command, experiment, timeline, and team task: **[docs/COMPLETE_STEP_BY_STEP_GUIDE.md](docs/COMPLETE_STEP_BY_STEP_GUIDE.md)**
 
+> **Implementation update:** The Windows experiment pipeline has been executed locally, including SSDD/HRSID evaluation, background false-alarm tests, degradation tests, SHAP and journal figures. See [the implementation progress and results](docs/IMPLEMENTATION_PROGRESS.md), [reported experiment summaries](results/reported/README.md), and [the local artifact inventory](docs/LOCAL_ARTIFACT_INVENTORY.md). The original modular pipeline below is retained; the newer experiment scripts, full generated files, and trained weights are not yet synchronized with GitHub. The reported summaries are transcribed from actual terminal outputs, not reproduced by running the repository.
+
 ---
 
 ## Research Question

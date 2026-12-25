@@ -1,0 +1,161 @@
+# Local artifact inventory
+
+This inventory is based on the terminal output of the local publication script. Git staged these files on the Windows laptop, but the GitHub upload was not completed at the time of this snapshot. The inventory itself is documentation, not the actual files.
+
+The source code, generated figures, per-image results, and serialized models must be transferred from the original local project before they can be committed or reproduced. No trained model binary was listed in the staged output. Raw datasets, virtual environments, credentials, and private files should remain excluded.
+
+## Observed staged additions (139)
+
+- `dashboard/app.py`
+- `dashboard/app_v2.py`
+- `results/ablation/ablation_development_report.json`
+- `results/adaptive_enhancement/adaptive_report.json`
+- `results/adaptive_enhancement/enhancement_rule.json`
+- `results/dataset_metadata/HRSID_YOLO_external/manifest.json`
+- `results/dataset_metadata/HRSID_YOLO_external/preparation_report.json`
+- `results/dataset_metadata/SSDD_YOLO_v2/dataset_summary.json`
+- `results/dataset_metadata/SSDD_YOLO_v2/duplicate_report.json`
+- `results/dataset_metadata/SSDD_YOLO_v2/split_manifest.json`
+- `results/detection_consistency/consistency_features.csv`
+- `results/detection_consistency/image_metrics.csv`
+- `results/detection_consistency/method_comparison.csv`
+- `results/final_evaluation/BACKGROUND/background_detections.csv`
+- `results/final_evaluation/BACKGROUND/background_image_results.csv`
+- `results/final_evaluation/BACKGROUND/background_method_comparison.csv`
+- `results/final_evaluation/BACKGROUND/background_report.json`
+- `results/final_evaluation/DEGRADATION/degradation_comparison.csv`
+- `results/final_evaluation/DEGRADATION/degradation_detection_results.csv`
+- `results/final_evaluation/DEGRADATION/degradation_image_results.csv`
+- `results/final_evaluation/DEGRADATION/degradation_report.json`
+- `results/final_evaluation/DEGRADATION/degradation_review_comparison.csv`
+- `results/final_evaluation/HRSID/detection_predictions.csv`
+- `results/final_evaluation/HRSID/final_hrsid_report.json`
+- `results/final_evaluation/HRSID/image_anomaly_scores.csv`
+- `results/final_evaluation/HRSID/image_summary.csv`
+- `results/final_evaluation/HRSID/reliability_comparison.csv`
+- `results/final_evaluation/HRSID/review_policy_comparison.csv`
+- `results/final_evaluation/HRSID/yolo_detection/BoxF1_curve.png`
+- `results/final_evaluation/HRSID/yolo_detection/BoxPR_curve.png`
+- `results/final_evaluation/HRSID/yolo_detection/BoxP_curve.png`
+- `results/final_evaluation/HRSID/yolo_detection/BoxR_curve.png`
+- `results/final_evaluation/HRSID/yolo_detection/confusion_matrix.png`
+- `results/final_evaluation/HRSID/yolo_detection/confusion_matrix_normalized.png`
+- `results/final_evaluation/SSDD/detection_predictions.csv`
+- `results/final_evaluation/SSDD/final_ssdd_report.json`
+- `results/final_evaluation/SSDD/image_summary.csv`
+- `results/final_evaluation/SSDD/reliability_comparison.csv`
+- `results/final_evaluation/SSDD/review_policy_comparison.csv`
+- `results/final_evaluation/SSDD/yolo_detection/BoxF1_curve.png`
+- `results/final_evaluation/SSDD/yolo_detection/BoxPR_curve.png`
+- `results/final_evaluation/SSDD/yolo_detection/BoxP_curve.png`
+- `results/final_evaluation/SSDD/yolo_detection/BoxR_curve.png`
+- `results/final_evaluation/SSDD/yolo_detection/confusion_matrix.png`
+- `results/final_evaluation/SSDD/yolo_detection/confusion_matrix_normalized.png`
+- `results/journal_analysis/fig01_detection_performance.pdf`
+- `results/journal_analysis/fig01_detection_performance.png`
+- `results/journal_analysis/fig02_brier_comparison.pdf`
+- `results/journal_analysis/fig02_brier_comparison.png`
+- `results/journal_analysis/fig03_review_policy_HRSID.pdf`
+- `results/journal_analysis/fig03_review_policy_HRSID.png`
+- `results/journal_analysis/fig03_review_policy_SSDD.pdf`
+- `results/journal_analysis/fig03_review_policy_SSDD.png`
+- `results/journal_analysis/fig04_ablation_brier.pdf`
+- `results/journal_analysis/fig04_ablation_brier.png`
+- `results/journal_analysis/fig05_background_false_alarms.pdf`
+- `results/journal_analysis/fig05_background_false_alarms.png`
+- `results/journal_analysis/fig06_degradation_analysis.pdf`
+- `results/journal_analysis/fig06_degradation_analysis.png`
+- `results/journal_analysis/fig07_enhancement_comparison.pdf`
+- `results/journal_analysis/fig07_enhancement_comparison.png`
+- `results/journal_analysis/fig08_brier_confidence_intervals.pdf`
+- `results/journal_analysis/fig08_brier_confidence_intervals.png`
+- `results/journal_analysis/fig09_warning_confidence_intervals.pdf`
+- `results/journal_analysis/fig09_warning_confidence_intervals.png`
+- `results/journal_analysis/fig10_coverage_confidence_intervals.pdf`
+- `results/journal_analysis/fig10_coverage_confidence_intervals.png`
+- `results/journal_analysis/statistical_report.json`
+- `results/journal_analysis/table_ablation_results.csv`
+- `results/journal_analysis/table_background_results.csv`
+- `results/journal_analysis/table_degradation_results.csv`
+- `results/journal_analysis/table_detection_performance.csv`
+- `results/journal_analysis/table_enhancement_results.csv`
+- `results/journal_analysis/table_reliability_metrics.csv`
+- `results/journal_analysis/table_review_policy_metrics.csv`
+- `results/journal_analysis/table_statistical_analysis.csv`
+- `results/reliability/calibration_image_summary.csv`
+- `results/reliability/calibration_predictions.csv`
+- `results/reliability/reliability_calibration.csv`
+- `results/reliability/reliability_report.json`
+- `results/reliability/reliability_training.csv`
+- `results/reliability/training_image_summary.csv`
+- `results/requirements_frozen.txt`
+- `results/review_policy/review_policy.json`
+- `results/shap/example_explanations.json`
+- `results/shap/highest_reliability.png`
+- `results/shap/incorrect_high_yolo_confidence.png`
+- `results/shap/lowest_reliability.png`
+- `results/shap/shap_beeswarm.png`
+- `results/shap/shap_importance.png`
+- `results/shap/shap_report.json`
+- `results/training/baseline_full/BoxF1_curve.png`
+- `results/training/baseline_full/BoxPR_curve.png`
+- `results/training/baseline_full/BoxP_curve.png`
+- `results/training/baseline_full/BoxR_curve.png`
+- `results/training/baseline_full/args.yaml`
+- `results/training/baseline_full/confusion_matrix.png`
+- `results/training/baseline_full/confusion_matrix_normalized.png`
+- `results/training/baseline_full/results.csv`
+- `results/training/baseline_full/results.png`
+- `results/training/baseline_full2/BoxF1_curve.png`
+- `results/training/baseline_full2/BoxPR_curve.png`
+- `results/training/baseline_full2/BoxP_curve.png`
+- `results/training/baseline_full2/BoxR_curve.png`
+- `results/training/baseline_full2/args.yaml`
+- `results/training/baseline_full2/confusion_matrix.png`
+- `results/training/baseline_full2/confusion_matrix_normalized.png`
+- `results/training/baseline_full2/results.csv`
+- `results/training/baseline_full2/results.png`
+- `results/training/baseline_trial/BoxF1_curve.png`
+- `results/training/baseline_trial/BoxPR_curve.png`
+- `results/training/baseline_trial/BoxP_curve.png`
+- `results/training/baseline_trial/BoxR_curve.png`
+- `results/training/baseline_trial/args.yaml`
+- `results/training/baseline_trial/confusion_matrix.png`
+- `results/training/baseline_trial/confusion_matrix_normalized.png`
+- `results/training/baseline_trial/results.csv`
+- `results/training/baseline_trial/results.png`
+- `results/unfamiliar_detection/isolation_forest_report.json`
+- `results/unfamiliar_detection/validation_anomaly_scores.csv`
+- `src/adaptive_enhancement.py`
+- `src/detection_consistency.py`
+- `src/enhanced_v2_pipeline.py`
+- `src/evaluate_background.py`
+- `src/evaluate_degradation.py`
+- `src/evaluate_hrsid.py`
+- `src/evaluate_ssdd.py`
+- `src/explain_reliability.py`
+- `src/freeze_review_policy.py`
+- `src/generate_journal_results.py`
+- `src/image_enhancement.py`
+- `src/prepare_dataset.py`
+- `src/prepare_hrsid_test.py`
+- `src/statistical_analysis.py`
+- `src/train_ablation.py`
+- `src/train_baseline.py`
+- `src/train_full_baseline.py`
+- `src/train_reliability.py`
+- `src/unfamiliar_detection.py`
+
+## Observed modified files
+
+- `.gitignore`
+- `README.md`
+- `requirements.txt`
+
+## Release checklist
+
+- [ ] Synchronize the exact local source and dashboard (do not substitute rewritten versions).
+- [ ] Synchronize original results and figures; confirm statistical report contents.
+- [ ] Verify rights and size limits before sharing trained weights and dataset-derived outputs.
+- [ ] Test a clean checkout using the documented environment and authorized model files.
+- [ ] Review manuscript claims against reproducible results.
