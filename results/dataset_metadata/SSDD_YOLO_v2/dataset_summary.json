@@ -1,0 +1,22 @@
+{
+    "train": {
+        "images": 641,
+        "ships": 1365
+    },
+    "val": {
+        "images": 91,
+        "ships": 213
+    },
+    "reliability": {
+        "images": 115,
+        "ships": 254
+    },
+    "calibration": {
+        "images": 69,
+        "ships": 163
+    },
+    "test": {
+        "images": 232,
+        "ships": 546
+    }
+}

@@ -1,0 +1,87 @@
+{
+    "A_confidence_only": {
+        "feature_count": 1,
+        "features": [
+            "original_confidence"
+        ],
+        "uncalibrated_metrics": {
+            "brier_score": 0.07013843942386018,
+            "roc_auc": 0.9172811059907835,
+            "error_average_precision": 0.6928785177510984
+        },
+        "calibration_fit_metrics": {
+            "brier_score": 0.06935749980547468,
+            "roc_auc": 0.9172811059907835,
+            "error_average_precision": 0.6928785177510984
+        }
+    },
+    "B_confidence_consistency": {
+        "feature_count": 5,
+        "features": [
+            "original_confidence",
+            "persistence",
+            "mean_confidence",
+            "confidence_std",
+            "mean_matching_iou"
+        ],
+        "uncalibrated_metrics": {
+            "brier_score": 0.05908582547541805,
+            "roc_auc": 0.9629032258064516,
+            "error_average_precision": 0.8262117574686387
+        },
+        "calibration_fit_metrics": {
+            "brier_score": 0.0551230695713848,
+            "roc_auc": 0.9629032258064516,
+            "error_average_precision": 0.8262117574686387
+        }
+    },
+    "C_confidence_consistency_quality": {
+        "feature_count": 9,
+        "features": [
+            "original_confidence",
+            "persistence",
+            "mean_confidence",
+            "confidence_std",
+            "mean_matching_iou",
+            "brightness",
+            "contrast",
+            "local_variation",
+            "laplacian_variance"
+        ],
+        "uncalibrated_metrics": {
+            "brier_score": 0.05907672793343152,
+            "roc_auc": 0.9661290322580645,
+            "error_average_precision": 0.8470956265347935
+        },
+        "calibration_fit_metrics": {
+            "brier_score": 0.05302188113476866,
+            "roc_auc": 0.9661290322580645,
+            "error_average_precision": 0.8470956265347935
+        }
+    },
+    "D_proposed_full": {
+        "feature_count": 10,
+        "features": [
+            "original_confidence",
+            "persistence",
+            "mean_confidence",
+            "confidence_std",
+            "mean_matching_iou",
+            "brightness",
+            "contrast",
+            "local_variation",
+            "laplacian_variance",
+            "anomaly_score"
+        ],
+        "uncalibrated_metrics": {
+            "brier_score": 0.05810556537003459,
+            "roc_auc": 0.9688940092165899,
+            "error_average_precision": 0.8643324174879986
+        },
+        "calibration_fit_metrics": {
+            "brier_score": 0.05127368241726596,
+            "roc_auc": 0.9688940092165899,
+            "error_average_precision": 0.8643324174879986
+        }
+    }
+}

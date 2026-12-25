@@ -1,0 +1,10 @@
+{
+    "unique_training_images": 633,
+    "unique_validation_images": 90,
+    "anomaly_threshold": 0.6488749891000781,
+    "training_mean_score": 0.4424695434520086,
+    "validation_mean_score": 0.4545139461495736,
+    "validation_familiar": 85,
+    "validation_unfamiliar": 5,
+    "validation_warning_rate": 0.05555555555555555
+}

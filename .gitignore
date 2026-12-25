@@ -40,3 +40,41 @@ results/explanations/*
 Thumbs.db
 .vscode/
 .idea/
+
+# SAR project: do not commit raw datasets or Python environments
+dataset/
+datasets/
+processed_dataset/
+.venv/
+.venv-*/
+venv/
+__pycache__/
+*.py[cod]
+*.cache
+.pytest_cache/
+.mypy_cache/
+.env
+.env.*
+!.env.example
+*.secret
+*.pem
+*.key
+.vscode/
+.idea/
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.ipynb_checkpoints
+runs/
+# Intermediate/duplicated checkpoint weights
+yolov8n.pt
+results/training/**/weights/
+
+
+# Explicit tracked V1 artifacts; keep other checkpoints ignored.
+!models/baseline_yolov8n.pt
+!models/ablation_models.pkl
+!models/confidence_calibrator.pkl
+!models/isolation_forest.pkl
+!models/reliability_model.pkl

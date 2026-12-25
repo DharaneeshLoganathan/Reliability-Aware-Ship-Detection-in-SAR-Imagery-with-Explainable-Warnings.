@@ -1,0 +1,7 @@
+method,threshold,flagged_false_detections,unflagged_false_detections,false_detection_warning_rate,images_with_unflagged_false_detections,unflagged_image_false_alarm_rate,unflagged_false_detections_per_image
+raw_yolo,0.44778546690940857,30,32,0.4838709677419355,29,0.0725,0.08
+calibrated_yolo,0.46757580384557623,30,32,0.4838709677419355,29,0.0725,0.08
+random_forest,0.5516717907045795,28,34,0.45161290322580644,31,0.0775,0.085
+calibrated_rf,0.48629858315313207,28,34,0.45161290322580644,31,0.0775,0.085
+calibrated_yolo_plus_anomaly,0.43974391282119796,29,33,0.46774193548387094,30,0.075,0.0825
+proposed_rf_plus_anomaly,0.48629858315313207,28,34,0.45161290322580644,31,0.0775,0.085

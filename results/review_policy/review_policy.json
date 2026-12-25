@@ -1,0 +1,60 @@
+{
+    "target_error_recall": 0.8,
+    "calibration_detections": 183,
+    "policies": {
+        "raw_yolo": {
+            "threshold": 0.44778546690940857,
+            "error_recall": 0.8214285714285714,
+            "false_warning_rate": 0.025806451612903226,
+            "coverage": 0.8524590163934426,
+            "accepted_precision": 0.967948717948718,
+            "warnings": 27,
+            "missed_errors": 5
+        },
+        "calibrated_yolo": {
+            "threshold": 0.46757580384557623,
+            "error_recall": 0.8214285714285714,
+            "false_warning_rate": 0.025806451612903226,
+            "coverage": 0.8524590163934426,
+            "accepted_precision": 0.967948717948718,
+            "warnings": 27,
+            "missed_errors": 5
+        },
+        "random_forest": {
+            "threshold": 0.5516717907045795,
+            "error_recall": 0.8214285714285714,
+            "false_warning_rate": 0.05806451612903226,
+            "coverage": 0.825136612021858,
+            "accepted_precision": 0.9668874172185431,
+            "warnings": 32,
+            "missed_errors": 5
+        },
+        "calibrated_rf": {
+            "threshold": 0.48629858315313207,
+            "error_recall": 0.8214285714285714,
+            "false_warning_rate": 0.05806451612903226,
+            "coverage": 0.825136612021858,
+            "accepted_precision": 0.9668874172185431,
+            "warnings": 32,
+            "missed_errors": 5
+        },
+        "calibrated_yolo_plus_anomaly": {
+            "threshold": 0.43974391282119796,
+            "error_recall": 0.8214285714285714,
+            "false_warning_rate": 0.06451612903225806,
+            "coverage": 0.819672131147541,
+            "accepted_precision": 0.9666666666666667,
+            "warnings": 33,
+            "missed_errors": 5
+        },
+        "proposed_rf_plus_anomaly": {
+            "threshold": 0.48629858315313207,
+            "error_recall": 0.8214285714285714,
+            "false_warning_rate": 0.09032258064516129,
+            "coverage": 0.7978142076502732,
+            "accepted_precision": 0.9657534246575342,
+            "warnings": 37,
+            "missed_errors": 5
+        }
+    }
+}

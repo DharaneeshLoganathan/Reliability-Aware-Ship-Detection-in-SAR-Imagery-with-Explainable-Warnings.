@@ -1,0 +1,36 @@
+{
+    "training_detections": 260,
+    "training_correct": 234,
+    "training_incorrect": 26,
+    "calibration_detections": 183,
+    "calibration_correct": 155,
+    "calibration_incorrect": 28,
+    "raw_confidence_metrics": {
+        "brier_score": 0.07790609335905706,
+        "roc_auc": 0.9755760368663594,
+        "error_average_precision": 0.8930753268195867
+    },
+    "random_forest_metrics": {
+        "brier_score": 0.05810556537003459,
+        "roc_auc": 0.9688940092165899,
+        "error_average_precision": 0.8643324174879986
+    },
+    "calibration_fit_metrics": {
+        "brier_score": 0.05127368241726596,
+        "roc_auc": 0.9688940092165899,
+        "error_average_precision": 0.8643324174879986
+    },
+    "calibrated": true,
+    "feature_importance": {
+        "original_confidence": 0.3159489237448696,
+        "persistence": 0.0536065676691446,
+        "mean_confidence": 0.25479129740682616,
+        "confidence_std": 0.0520717921290048,
+        "mean_matching_iou": 0.0633672529978028,
+        "brightness": 0.07336233007931929,
+        "contrast": 0.07199088595323454,
+        "local_variation": 0.040361554095285274,
+        "laplacian_variance": 0.031148973204666724,
+        "anomaly_score": 0.04335042271984638
+    }
+}

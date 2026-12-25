@@ -1,0 +1,182 @@
+{
+    "dataset": "HRSID external test",
+    "test_images": 1961,
+    "ground_truth_ships": 5916,
+    "yolo_detection_metrics": {
+        "precision": 0.8374355924046909,
+        "recall": 0.5758958755916159,
+        "mAP50": 0.6897649654750222,
+        "mAP50_95": 0.4528166914124004
+    },
+    "fixed_threshold_detection_metrics": {
+        "confidence_threshold": 0.25,
+        "matching_iou": 0.5,
+        "TP": 3417,
+        "FP": 531,
+        "FN": 2499,
+        "precision": 0.8655015197568389,
+        "recall": 0.5775862068965517,
+        "f1_score": 0.6928223844282239
+    },
+    "reliability_metrics": {
+        "raw_yolo": {
+            "brier_score": 0.11894453967949961,
+            "roc_auc": 0.8983039824693966,
+            "error_average_precision": 0.5092166227167267
+        },
+        "calibrated_yolo": {
+            "brier_score": 0.09492360511943135,
+            "roc_auc": 0.8983039824693966,
+            "error_average_precision": 0.5092166227167267
+        },
+        "random_forest": {
+            "brier_score": 0.08161480551928557,
+            "roc_auc": 0.9017910337533557,
+            "error_average_precision": 0.512124446288137
+        },
+        "calibrated_rf": {
+            "brier_score": 0.08479438269020413,
+            "roc_auc": 0.9017921360297219,
+            "error_average_precision": 0.512124446288137
+        },
+        "calibrated_yolo_plus_anomaly": {
+            "brier_score": 0.09492360511943135,
+            "roc_auc": 0.8983039824693966,
+            "error_average_precision": 0.5092166227167267
+        },
+        "proposed_rf_plus_anomaly": {
+            "brier_score": 0.08479438269020413,
+            "roc_auc": 0.9017921360297219,
+            "error_average_precision": 0.512124446288137
+        }
+    },
+    "review_policy_metrics": {
+        "raw_yolo": {
+            "threshold": 0.44778546690940857,
+            "error_recall": 0.7137476459510358,
+            "false_warning_rate": 0.10477026631548142,
+            "coverage": 0.813323201621074,
+            "accepted_precision": 0.9526627218934911,
+            "accepted_ship_recall": 0.5170723461798512,
+            "warnings": 737,
+            "missed_errors": 152,
+            "flagged_correct_detections": 358
+        },
+        "calibrated_yolo": {
+            "threshold": 0.46757580384557623,
+            "error_recall": 0.7137476459510358,
+            "false_warning_rate": 0.10477026631548142,
+            "coverage": 0.813323201621074,
+            "accepted_precision": 0.9526627218934911,
+            "accepted_ship_recall": 0.5170723461798512,
+            "warnings": 737,
+            "missed_errors": 152,
+            "flagged_correct_detections": 358
+        },
+        "random_forest": {
+            "threshold": 0.5516717907045795,
+            "error_recall": 0.6195856873822976,
+            "false_warning_rate": 0.08282118817676325,
+            "coverage": 0.8449848024316109,
+            "accepted_precision": 0.9394484412470024,
+            "accepted_ship_recall": 0.5297498309668696,
+            "warnings": 612,
+            "missed_errors": 202,
+            "flagged_correct_detections": 283
+        },
+        "calibrated_rf": {
+            "threshold": 0.48629858315313207,
+            "error_recall": 0.6195856873822976,
+            "false_warning_rate": 0.08282118817676325,
+            "coverage": 0.8449848024316109,
+            "accepted_precision": 0.9394484412470024,
+            "accepted_ship_recall": 0.5297498309668696,
+            "warnings": 612,
+            "missed_errors": 202,
+            "flagged_correct_detections": 283
+        },
+        "calibrated_yolo_plus_anomaly": {
+            "threshold": 0.43974391282119796,
+            "error_recall": 0.6854990583804144,
+            "false_warning_rate": 0.09599063505999415,
+            "coverage": 0.8247213779128673,
+            "accepted_precision": 0.9487100737100738,
+            "accepted_ship_recall": 0.5221433400946586,
+            "warnings": 692,
+            "missed_errors": 167,
+            "flagged_correct_detections": 328
+        },
+        "proposed_rf_plus_anomaly": {
+            "threshold": 0.48629858315313207,
+            "error_recall": 0.6195856873822976,
+            "false_warning_rate": 0.08282118817676325,
+            "coverage": 0.8449848024316109,
+            "accepted_precision": 0.9394484412470024,
+            "accepted_ship_recall": 0.5297498309668696,
+            "warnings": 612,
+            "missed_errors": 202,
+            "flagged_correct_detections": 283
+        }
+    },
+    "unfamiliar_condition_metrics": {
+        "total_images": 1961,
+        "unfamiliar_images": 0,
+        "familiar_images": 1961,
+        "image_warning_rate": 0.0,
+        "anomaly_threshold": 0.6488749891000781
+    },
+    "ablation_results": {
+        "A_confidence_only": {
+            "feature_count": 1,
+            "uncalibrated_metrics": {
+                "brier_score": 0.09956538532746351,
+                "roc_auc": 0.8561248261847955,
+                "error_average_precision": 0.453395022244119
+            },
+            "calibrated_metrics": {
+                "brier_score": 0.09769160249104254,
+                "roc_auc": 0.8561248261847955,
+                "error_average_precision": 0.453395022244119
+            }
+        },
+        "B_confidence_consistency": {
+            "feature_count": 5,
+            "uncalibrated_metrics": {
+                "brier_score": 0.08836982668147318,
+                "roc_auc": 0.897205839639732,
+                "error_average_precision": 0.5160369588150268
+            },
+            "calibrated_metrics": {
+                "brier_score": 0.1011495865094259,
+                "roc_auc": 0.897205839639732,
+                "error_average_precision": 0.5160369588150268
+            }
+        },
+        "C_confidence_consistency_quality": {
+            "feature_count": 9,
+            "uncalibrated_metrics": {
+                "brier_score": 0.08198586586799489,
+                "roc_auc": 0.9021214410940753,
+                "error_average_precision": 0.5060432422327484
+            },
+            "calibrated_metrics": {
+                "brier_score": 0.0846032079739586,
+                "roc_auc": 0.9021214410940754,
+                "error_average_precision": 0.5060432422327484
+            }
+        },
+        "D_proposed_full": {
+            "feature_count": 10,
+            "uncalibrated_metrics": {
+                "brier_score": 0.08161480551928557,
+                "roc_auc": 0.9017910337533557,
+                "error_average_precision": 0.512124446288137
+            },
+            "calibrated_metrics": {
+                "brier_score": 0.08479438269020413,
+                "roc_auc": 0.9017921360297219,
+                "error_average_precision": 0.512124446288137
+            }
+        }
+    }
+}

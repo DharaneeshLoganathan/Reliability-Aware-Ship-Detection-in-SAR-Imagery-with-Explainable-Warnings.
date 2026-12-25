@@ -1,6 +1,6 @@
 # Implementation progress: reliability-aware SAR ship detection
 
-**Publication status:** This document summarizes the newer Windows implementation from student-provided terminal outputs. The GitHub repository still contains the earlier modular scaffold; its newer local scripts, original result files and trained artifacts have not been synchronized. The commands and paths below describe the local experiment workflow, not a verified runnable GitHub checkout. See [local artifact inventory](LOCAL_ARTIFACT_INVENTORY.md).
+**Publication status:** The original local experiment scripts, V1 trained models, evaluation reports, figures and statistical report are now included in the repository. This document is a historical summary of the earlier terminal outputs; see the [current README](../README.md) and [original journal results](../results/journal_analysis/) for the synchronized archive. The V2 dashboard is present, but its additional model files were not included.
 
 An undergraduate ECE research prototype for detecting ships in synthetic aperture radar (SAR) imagery and estimating the correctness of individual detected bounding boxes. It provides data-driven review warnings and local explanations; it is **not** a certified maritime safety system.
 
@@ -62,7 +62,7 @@ These are the standard detector validation metrics. At the fixed 0.25 confidence
 | Random Forest | 0.07297 | **0.08161** |
 | Calibrated Random Forest | **0.07070** | 0.08479 |
 
-Lower Brier score is better. These are descriptive results. Statistical-analysis artifacts were listed in the local staging log, but their contents and confidence intervals have not yet been inspected; no statistical significance claim is made here.
+Lower Brier score is better. These are descriptive results. The original statistical report is now available under results/journal_analysis/; see the root README for the reported intervals.
 
 ### Frozen review policies
 
@@ -142,12 +142,12 @@ python src/generate_journal_results.py
 python src/statistical_analysis.py
 ```
 
-The local staging log lists a statistical report, CI figures, and a statistical comparison table; their contents remain unverified here. Confirm them before making inferential claims. Some scripts require fresh output directories. Never tune frozen methods on the reported independent test data.
+The archive contains the original statistical report, confidence-interval figures and comparison table. Independent reproduction remains pending. Some scripts require fresh output directories. Never tune frozen methods on the reported independent test data.
 
 ## Status
 
 - Completed: dataset preparation, trained detector, reliability modules, SHAP, frozen review policy, independent SSDD/HRSID and background experiments, ablations, degradation experiments, and publication-oriented figures and tables.
-- To verify/complete: dashboard demonstration, verification of the locally generated paired statistical analysis, related-work verification, synchronization of research artifacts, and journal manuscript.
+- To verify/complete: dashboard demonstration, independent reproduction of the paired statistical analysis, related-work verification; and journal manuscript.
 
 ## Limitations and responsible use
 

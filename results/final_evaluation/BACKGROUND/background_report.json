@@ -1,0 +1,71 @@
+{
+    "dataset": "HRSID pure background",
+    "original_images": 400,
+    "evaluated_images": 400,
+    "excluded_duplicates": [],
+    "source_image_types": {
+        "uint8": 400
+    },
+    "total_false_detections": 62,
+    "false_alarm_images": 51,
+    "image_false_alarm_rate": 0.1275,
+    "false_detections_per_image": 0.155,
+    "unfamiliar_images": 0,
+    "image_anomaly_warning_rate": 0.0,
+    "review_policy_results": {
+        "raw_yolo": {
+            "threshold": 0.44778546690940857,
+            "flagged_false_detections": 30,
+            "unflagged_false_detections": 32,
+            "false_detection_warning_rate": 0.4838709677419355,
+            "images_with_unflagged_false_detections": 29,
+            "unflagged_image_false_alarm_rate": 0.0725,
+            "unflagged_false_detections_per_image": 0.08
+        },
+        "calibrated_yolo": {
+            "threshold": 0.46757580384557623,
+            "flagged_false_detections": 30,
+            "unflagged_false_detections": 32,
+            "false_detection_warning_rate": 0.4838709677419355,
+            "images_with_unflagged_false_detections": 29,
+            "unflagged_image_false_alarm_rate": 0.0725,
+            "unflagged_false_detections_per_image": 0.08
+        },
+        "random_forest": {
+            "threshold": 0.5516717907045795,
+            "flagged_false_detections": 28,
+            "unflagged_false_detections": 34,
+            "false_detection_warning_rate": 0.45161290322580644,
+            "images_with_unflagged_false_detections": 31,
+            "unflagged_image_false_alarm_rate": 0.0775,
+            "unflagged_false_detections_per_image": 0.085
+        },
+        "calibrated_rf": {
+            "threshold": 0.48629858315313207,
+            "flagged_false_detections": 28,
+            "unflagged_false_detections": 34,
+            "false_detection_warning_rate": 0.45161290322580644,
+            "images_with_unflagged_false_detections": 31,
+            "unflagged_image_false_alarm_rate": 0.0775,
+            "unflagged_false_detections_per_image": 0.085
+        },
+        "calibrated_yolo_plus_anomaly": {
+            "threshold": 0.43974391282119796,
+            "flagged_false_detections": 29,
+            "unflagged_false_detections": 33,
+            "false_detection_warning_rate": 0.46774193548387094,
+            "images_with_unflagged_false_detections": 30,
+            "unflagged_image_false_alarm_rate": 0.075,
+            "unflagged_false_detections_per_image": 0.0825
+        },
+        "proposed_rf_plus_anomaly": {
+            "threshold": 0.48629858315313207,
+            "flagged_false_detections": 28,
+            "unflagged_false_detections": 34,
+            "false_detection_warning_rate": 0.45161290322580644,
+            "images_with_unflagged_false_detections": 31,
+            "unflagged_image_false_alarm_rate": 0.0775,
+            "unflagged_false_detections_per_image": 0.085
+        }
+    }
+}

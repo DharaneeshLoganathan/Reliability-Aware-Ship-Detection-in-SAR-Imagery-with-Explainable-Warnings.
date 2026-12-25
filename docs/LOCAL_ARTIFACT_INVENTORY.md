@@ -1,8 +1,8 @@
 # Local artifact inventory
 
-This inventory is based on the terminal output of the local publication script. Git staged these files on the Windows laptop, but the GitHub upload was not completed at the time of this snapshot. The inventory itself is documentation, not the actual files.
+This is a historical inventory based on the earlier Windows staging log. The subsequently supplied ZIP contains the source code, dashboard versions, five V1 trained model files and original result artifacts; those files have been imported into the repository. The inventory records the earlier staged additions, not a complete list of the current repository.
 
-The source code, generated figures, per-image results, and serialized models must be transferred from the original local project before they can be committed or reproduced. No trained model binary was listed in the staged output. Raw datasets, virtual environments, credentials, and private files should remain excluded.
+The supplied ZIP includes all five V1 model artifacts, although none appeared in the earlier staged output. Additional V2 artifacts were not supplied. Raw datasets, virtual environments, credentials, and private files should remain excluded.
 
 ## Observed staged additions (139)
 
@@ -154,8 +154,8 @@ The source code, generated figures, per-image results, and serialized models mus
 
 ## Release checklist
 
-- [ ] Synchronize the exact local source and dashboard (do not substitute rewritten versions).
-- [ ] Synchronize original results and figures; confirm statistical report contents.
+- [x] Synchronize the exact local source and dashboard (do not substitute rewritten versions).
+- [x] Synchronize supplied original results and figures; inspect the statistical report contents.
 - [ ] Verify rights and size limits before sharing trained weights and dataset-derived outputs.
 - [ ] Test a clean checkout using the documented environment and authorized model files.
 - [ ] Review manuscript claims against reproducible results.

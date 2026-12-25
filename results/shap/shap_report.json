@@ -1,0 +1,18 @@
+{
+    "explained_detections": 183,
+    "shap_base_probability": 0.8990384615384612,
+    "mean_absolute_shap": {
+        "original_confidence": 0.07560689584623692,
+        "mean_confidence": 0.055531688977728685,
+        "brightness": 0.015766432737984285,
+        "contrast": 0.013109492135756226,
+        "persistence": 0.011997953657000375,
+        "mean_matching_iou": 0.009985040684461722,
+        "local_variation": 0.00918267698092104,
+        "confidence_std": 0.008274154203678193,
+        "anomaly_score": 0.00557035913348475,
+        "laplacian_variance": 0.003565153739420554
+    },
+    "calibrated_yolo_brier_fit": 0.04276305455919752,
+    "calibrated_rf_brier_fit": 0.05127368241726596
+}

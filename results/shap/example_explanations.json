@@ -1,0 +1,70 @@
+[
+    {
+        "example": "lowest_reliability",
+        "image": "000744.jpg",
+        "detection_id": "8",
+        "yolo_confidence": 0.2895883321762085,
+        "rf_probability": 0.25683024002141663,
+        "reliability_score": 0.10600898027643765,
+        "correct_detection": 0,
+        "negative_factors": [
+            {
+                "feature": "original_confidence",
+                "value": 0.2895883321762085,
+                "shap_contribution": -0.23019016899213474
+            },
+            {
+                "feature": "mean_confidence",
+                "value": 0.2895883321762085,
+                "shap_contribution": -0.18635575007430577
+            },
+            {
+                "feature": "contrast",
+                "value": 86.22611236572266,
+                "shap_contribution": -0.0610292903641994
+            }
+        ]
+    },
+    {
+        "example": "highest_reliability",
+        "image": "000312.jpg",
+        "detection_id": "0",
+        "yolo_confidence": 0.8102332949638367,
+        "rf_probability": 0.9999732620320856,
+        "reliability_score": 0.9999995753113041,
+        "correct_detection": 1,
+        "negative_factors": [
+            {
+                "feature": "laplacian_variance",
+                "value": 665.579345703125,
+                "shap_contribution": -0.000740489674650745
+            }
+        ]
+    },
+    {
+        "example": "incorrect_high_yolo_confidence",
+        "image": "000737.jpg",
+        "detection_id": "4",
+        "yolo_confidence": 0.7021339535713196,
+        "rf_probability": 0.9072715179202805,
+        "reliability_score": 0.9656676216080804,
+        "correct_detection": 0,
+        "negative_factors": [
+            {
+                "feature": "local_variation",
+                "value": 24.531360626220703,
+                "shap_contribution": -0.03618268007388417
+            },
+            {
+                "feature": "contrast",
+                "value": 66.04657745361328,
+                "shap_contribution": -0.01274376817761649
+            },
+            {
+                "feature": "confidence_std",
+                "value": 0.07149716453966413,
+                "shap_contribution": -0.007407459250878026
+            }
+        ]
+    }
+]
