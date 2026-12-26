@@ -1,0 +1,6 @@
+model,threshold,total_bg_fp,flagged_fp,flag_rate_pct
+Raw_YOLO,0.576,62,45,72.58
+Cal_YOLO,0.7585,62,45,72.58
+B_v2_fixed_consistency,0.7597,62,47,75.81
+C_v2_cons_plus_geom,0.7432,62,44,70.97
+LogReg_v2_cons_geom,0.8449,62,51,82.26

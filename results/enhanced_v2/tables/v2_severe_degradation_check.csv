@@ -1,0 +1,16 @@
+condition,model,error_recall_pct,brier,auroc
+darkening_severe,Raw_YOLO,82.61,0.1081,0.8954
+blur_severe,Raw_YOLO,72.84,0.1205,0.8753
+noise_severe,Raw_YOLO,79.14,0.1104,0.9129
+darkening_severe,Cal_YOLO,82.61,0.071,0.8954
+blur_severe,Cal_YOLO,72.84,0.1007,0.8753
+noise_severe,Cal_YOLO,79.14,0.0951,0.9129
+darkening_severe,B_v2_fixed_consistency,82.61,0.0699,0.9
+blur_severe,B_v2_fixed_consistency,75.31,0.1014,0.8616
+noise_severe,B_v2_fixed_consistency,87.05,0.0908,0.9198
+darkening_severe,C_v2_cons_plus_geom,84.78,0.0655,0.8963
+blur_severe,C_v2_cons_plus_geom,76.54,0.1037,0.8609
+noise_severe,C_v2_cons_plus_geom,84.89,0.0943,0.9133
+darkening_severe,LogReg_v2_cons_geom,73.91,0.0709,0.8705
+blur_severe,LogReg_v2_cons_geom,80.25,0.1042,0.8722
+noise_severe,LogReg_v2_cons_geom,84.89,0.0975,0.9173

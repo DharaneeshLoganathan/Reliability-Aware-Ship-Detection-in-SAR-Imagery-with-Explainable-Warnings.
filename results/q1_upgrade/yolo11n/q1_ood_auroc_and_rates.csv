@@ -1,0 +1,4 @@
+dataset,images,if_v1_flag_pct,if_v2_flag_pct,emb_knn_flag_pct,hybrid_ood_flag_pct,if_v1_auroc,if_v2_auroc,emb_knn_auroc,hybrid_ood_auroc
+test,232,1.72,1.72,4.74,3.88,,,,
+hrsid,1961,0.0,0.0,38.65,30.14,0.58,0.5296,0.8851,0.8293
+background,400,0.0,0.0,75.0,70.5,0.5913,0.5192,0.9663,0.949

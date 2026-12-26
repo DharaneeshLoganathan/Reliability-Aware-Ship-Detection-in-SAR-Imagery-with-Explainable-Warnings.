@@ -1,0 +1,166 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{Enhancement-Aware vs.\ Geometric Consistency for Reliability Estimation and Backbone Out-of-Distribution Detection in SAR Ship Detection}
+
+\author{Dharaneesh Loganathan and Ankith%
+\thanks{Manuscript completed on December 26, 2026 using verified experimental results across SSDD, external HRSID, 400 ship-free background SAR scenes, and controlled degradations on two detector architectures (YOLOv8n and YOLO11n). Code and reproducible artifacts are maintained in the project repository.}}
+
+\maketitle
+
+\begin{abstract}
+Deep-learning ship detectors deployed on Synthetic Aperture Radar (SAR) imagery can produce overconfident false positives under speckle clutter, coastal structures, and cross-sensor domain shift. This paper presents a systematic, dual-architecture (YOLOv8n and YOLO11n) investigation comparing enhancement-aware multi-view consistency (original, Lee Filter $5\times 5$, CLAHE, and Lee+CLAHE) against standard geometric test-time augmentation (horizontal flip and multi-scale $0.85\times/1.15\times$), single-view MetaDetect-style scoring, and calibrated detector confidence for instance-level reliability estimation. Across five random seeds and 5{,}000-sample paired scene-clustered bootstrap intervals on SSDD ($232$ test images, $546$ ships), zero-shot external HRSID ($1{,}961$ images, $5{,}916$ ships), and $400$ ship-free HRSID background scenes, we establish three key findings: (1)~Multi-view consistency significantly outperforms both calibrated confidence and single-view MetaDetect across both architectures on external HRSID (e.g., YOLO11n Enhancement 4-view vs.\ Calibrated YOLO: Brier $\Delta=-0.0073$, 95\% CI $[-0.0125,-0.0023]$; Hybrid+OOD vs.\ MetaDetect: Error AUPRC $\Delta=+0.0919$, 95\% CI $[+0.0542,+0.1350]$). (2)~Enhancement consistency and geometric TTA exhibit complementary strengths: enhancement views yield superior cross-domain probability calibration (HRSID ECE reduced from $0.2011$ to $\mathbf{0.0117}$ on YOLO11n and $0.1890$ to $\mathbf{0.0380}$ on YOLOv8n), whereas geometric TTA yields stronger cross-domain error ranking (AUROC $0.9043$ vs.\ $0.8927$ on YOLOv8n; $0.8922$ vs.\ $0.8709$ on YOLO11n). (3)~Replacing classical pixel-statistic Isolation Forest with a training-free SPPF backbone-embedding cosine-$k$NN out-of-distribution (OOD) detector increases OOD AUROC from $0.5800$ to $\mathbf{0.8851}$ on external HRSID (YOLO11n) and from $0.5913$ to $\mathbf{0.9663}$ on ship-free background images, with Hybrid OOD reaching $0.8202$ on YOLOv8n HRSID. Complete 4-view reliability scoring and SHAP explanation run in $65.34$~ms/image ($15.3$~FPS, $64.45$~MB peak VRAM) on an RTX~3050 Laptop GPU.
+\end{abstract}
+
+\begin{IEEEkeywords}
+SAR ship detection, reliability estimation, prediction consistency, test-time augmentation, confidence calibration, out-of-distribution detection, explainable AI, YOLOv8, YOLO11, SHAP.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{S}{ynthetic} Aperture Radar (SAR) supports all-weather, day-and-night maritime surveillance. Despite substantial progress in lightweight convolutional detectors \cite{xu2026sarreview,yu2024efficientyolo,wu2024objectenhanced,gupta2024ensemble,lejun2024dgspyolo,baraha2026marisnet}, operational deployment faces persistent challenges from multiplicative speckle, bright coastal clutter, and cross-sensor domain shift \cite{liu2025crossplatform,liu2024semanticcal,wang2026opticaltosar,liu2026fourier}. Crucially, standard object detectors produce poorly calibrated confidence scores that remain high on false alarms \cite{huseljic2025calibration,park2026detr}.
+
+Recent works integrate denoising with detection \cite{chen2025despeckling,liu2026pipeline}, address out-of-distribution (OOD) SAR generalization \cite{ma2026oodsar}, or incorporate localization uncertainty \cite{yu2026yosdet,zhong2026fewshot}. However, a critical comparative question remains under-explored for practitioners deploying frozen SAR detectors: \emph{Does prediction consistency across domain-specific SAR enhancement views improve detection reliability beyond both calibrated confidence, single-view MetaDetect-style models \cite{schubert2020metadetect}, and standard geometric test-time augmentation (TTA)?}
+
+This paper makes four verified contributions:
+\begin{enumerate}
+  \item A controlled, leak-free \textbf{7-view consistency benchmark} directly contrasting SAR enhancement consistency (Lee \cite{lee1980speckle}, CLAHE, Lee+CLAHE), geometric TTA (horizontal flip, multi-scale), hybrid 7-view consistency, MetaDetect-style single-view scoring, and calibrated confidence across \textbf{two detector families} (YOLOv8n and YOLO11n).
+  \item Identification and correction of \textbf{missing-view survivorship bias}: imputing $0.0$ confidence and $0.0$ IoU when detections vanish across views, paired with optimal Hungarian one-to-one matching and spatial box-geometry features.
+  \item A \textbf{training-free SPPF backbone-embedding cosine-$k$NN OOD scorer} (and Hybrid OOD fusion with scaled Isolation Forest \cite{liu2008isolation}) that dramatically outperforms pixel-statistic Isolation Forest on cross-sensor HRSID shift, ship-free background scenes, darkening, and blur.
+  \item End-to-end \textbf{SHAP TreeExplainer \cite{lundberg2017shap} explainable warnings} with explicit raw-vs-calibrated transparency, real GPU latency/VRAM profiling, and a tested interactive Streamlit demonstration dashboard.
+\end{enumerate}
+
+\section{Related Work}
+\subsection{SAR Ship Detection and Enhancement Pipelines}
+Comprehensive surveys highlight YOLO variants, attention modules, and oriented detectors for maritime SAR \cite{xu2026sarreview,yu2024efficientyolo,wu2024objectenhanced,gupta2024ensemble,lejun2024dgspyolo,baraha2026marisnet}. Integrated despecking-detection \cite{chen2025despeckling} and denoising-enhancement-detection pipelines \cite{liu2026pipeline} improve visual contrast but do not always outperform raw inputs on all scenes; our empirical evaluation confirms that static enhancement reduces F1 slightly on SSDD, motivating its use as a \emph{consistency probe} rather than a mandatory replacement.
+
+\subsection{Domain Shift, Calibration, and Uncertainty Estimation}
+Cross-platform domain adaptation \cite{liu2025crossplatform,liu2024semanticcal,wang2026opticaltosar}, Fourier perturbation invariance \cite{liu2026fourier}, and OOD SAR guidance \cite{ma2026oodsar} address sensor shift at training time. In contrast, post-hoc reliability estimation evaluates frozen detectors \cite{schubert2020metadetect,huseljic2025calibration,park2026detr}. YOSDet \cite{yu2026yosdet} and uncertainty-based negative mining \cite{zhong2026fewshot} integrate uncertainty inside SAR detectors, whereas our method wraps any trained detector without retraining.
+
+\subsection{Explainable AI for Object Detection}
+Model-agnostic XAI frameworks \cite{moradi2024xai,abusitta2024xaisurvey} emphasize faithful attributions. Using SHAP TreeExplainer \cite{lundberg2017shap} on Random Forest \cite{breiman2001random} reliability models yields fast ($<0.6$~ms/image) instance-level warnings while transparently distinguishing raw RF scores from post-hoc Platt-calibrated probabilities.
+
+\section{Proposed Methodology}
+\subsection{Seven-View Multi-Perspective Detection Consistency}
+For each SAR image $I$, we run a frozen detector $f_\theta$ ($\text{conf}=0.25$, $\text{NMS IoU}=0.70$, $640\times 640$) on:
+\begin{itemize}
+  \item \textbf{Enhancement views (4-view):} Original, Lee Filter ($5\times 5$) \cite{lee1980speckle}, CLAHE (clip $2.0$, $8\times 8$ tiles), and Lee+CLAHE.
+  \item \textbf{Geometric TTA views (4-view):} Original, horizontal flip, scale $0.85\times$, and scale $1.15\times$ (boxes mapped back inversely to original coordinates).
+  \item \textbf{Hybrid views (7-view):} Union of Original, all three enhancement views, and all three geometric TTA views.
+\end{itemize}
+Optimal one-to-one matching between original-image detections and each perturbed view uses the Hungarian algorithm ($\text{IoU}\ge 0.50$). When a reference detection $i$ disappears in view $v$, we explicitly impute $c_{i,v}=0$ and $\mathrm{IoU}_{i,v}=0$. For any view set $\mathcal{V}$ of size $M=|\mathcal{V}|$, we compute persistence $P = k/M$, mean confidence $\bar{c}$, confidence standard deviation $\sigma_c$, worst confidence drop $c_{i,0}-\min_v c_{i,v}$, mean IoU, normalized center displacement, and relative box-area change, alongside box area ratio and aspect ratio. Because SSDD and HRSID contain normalized 8-bit grayscale imagery rather than calibrated linear $\sigma^0$ radar power, image statistics are treated strictly as visual quality indicators.
+
+\subsection{Backbone-Embedding and Hybrid OOD Scoring}
+Fitted strictly on SSDD training images ($633$ unique scenes; 95th-percentile threshold set on $90$ SSDD validation images), we compare: (1)~unscaled 4-feature Isolation Forest (IF v1), (2)~StandardScaled 6-feature Isolation Forest adding Shannon entropy and local coefficient of variation (IF v2), (3)~\textbf{SPPF Backbone-Embedding Cosine-$k$NN} ($k=5$, pooled L2-normalized layer-9 SPPF features at $320\times 320$), and (4)~\textbf{Hybrid OOD} taking $\max(z_{\text{IF v2}}, z_{\text{kNN}})$.
+
+\subsection{Reliability Modeling, Calibration, and SHAP}
+Reliability classifiers (Random Forest, $300$ trees, max depth $5$, min leaf $5$, single-thread \texttt{n\_jobs=1} at inference) are trained exclusively on the disjoint SSDD \texttt{reliability} split ($112$ unique images) and Platt-calibrated via logistic regression on the independent \texttt{calibration} split ($68$ unique images). Every model is evaluated across \textbf{5 random seeds} ($\{42,123,456,789,2026\}$). Statistical significance is assessed via \textbf{5{,}000-sample paired scene-clustered bootstrap} ($230$--$231$ image groups on SSDD; $135$--$136$ \texttt{P\textbackslash d+} source-scene groups on HRSID).
+
+\section{Experimental Setup}
+We evaluate on the official SSDD test set \cite{zhang2021ssdd} ($232$ images, $546$ GT ships), zero-shot external HRSID \cite{wei2020hrsid} ($1{,}961$ images, $5{,}916$ GT ships), and $400$ ship-free HRSID background scenes. Both YOLOv8n and YOLO11n are trained on the identical SSDD \texttt{train} split ($641$ images) using AdamW ($\text{lr}_0=0.001$), batch size $4$, $640\times 640$, AMP, seed $42$, on an NVIDIA GeForce RTX~3050 Laptop GPU (4~GB VRAM, CUDA 12.8).
+
+\section{Results}
+\subsection{Dual-Architecture Detection Performance}
+Table~\ref{tab:det} confirms strong in-domain accuracy and substantial cross-sensor shift on zero-shot HRSID. YOLO11n outperforms YOLOv8n on both benchmarks ($+3.2\%$ mAP50--95 on SSDD; $+1.9\%$ mAP50--95 on HRSID).
+
+\begin{table}[t]
+\centering
+\caption{Detection Performance of YOLOv8n and YOLO11n (Zero-Shot on HRSID)}
+\label{tab:det}
+\begin{tabular}{llcccc}
+\toprule
+Detector & Test Set & Prec. & Rec. & mAP50 & mAP50--95 \\
+\midrule
+YOLOv8n & SSDD test (232) & 0.9399 & 0.9267 & 0.9758 & 0.6858 \\
+YOLO11n & SSDD test (232) & \textbf{0.9552} & \textbf{0.9380} & \textbf{0.9827} & \textbf{0.7179} \\
+\midrule
+YOLOv8n & HRSID ext.\ (1{,}961) & 0.8374 & 0.5759 & 0.6898 & 0.4528 \\
+YOLO11n & HRSID ext.\ (1{,}961) & \textbf{0.8457} & \textbf{0.5849} & \textbf{0.7036} & \textbf{0.4722} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+On SSDD validation, static enhancement reduced overall F1 relative to Original ($0.9013$): Lee ($0.8904$), CLAHE ($0.8762$), Lee+CLAHE ($0.8558$), validating our design of retaining Original as the primary input.
+
+\subsection{Enhancement Consistency vs.\ Geometric TTA vs.\ MetaDetect}
+Table~\ref{tab:q1_comp} summarizes the 5-seed mean $\pm$ std reliability benchmark across both detectors on external HRSID and in-domain SSDD.
+
+\begin{table*}[t]
+\centering
+\caption{Five-Seed Reliability Benchmark (Mean $\pm$ Std) Across Both Detectors on SSDD Official Test and Zero-Shot External HRSID}
+\label{tab:q1_comp}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{llccccc|ccccc}
+\toprule
+& & \multicolumn{5}{c|}{\textbf{SSDD Official Test (232 imgs)}} & \multicolumn{5}{c}{\textbf{HRSID External Zero-Shot (1{,}961 imgs)}} \\
+Detector & Method & Brier ($\downarrow$) & ECE ($\downarrow$) & AURC ($\downarrow$) & AUROC ($\uparrow$) & Err.\ AUPRC ($\uparrow$) & Brier ($\downarrow$) & ECE ($\downarrow$) & AURC ($\downarrow$) & AUROC ($\uparrow$) & Err.\ AUPRC ($\uparrow$) \\
+\midrule
+YOLOv8n & Raw YOLO & 0.0934 & 0.1285 & \textbf{0.0261} & \textbf{0.9349} & \textbf{0.6964} & 0.1218 & 0.1890 & 0.0273 & 0.8864 & 0.4775 \\
+YOLOv8n & Calibrated YOLO & \textbf{0.0766} & 0.0373 & \textbf{0.0261} & \textbf{0.9349} & \textbf{0.6964} & 0.0901 & 0.0637 & 0.0273 & 0.8864 & 0.4775 \\
+YOLOv8n & MetaDetect (1-view) & $0.0877\pm.0006$ & $0.0318\pm.0040$ & $0.0332\pm.0005$ & $0.9041\pm.0019$ & $0.6060\pm.0062$ & $0.0861\pm.0007$ & $\mathbf{0.0175\pm.0032}$ & $0.0302\pm.0008$ & $0.8728\pm.0030$ & $0.4943\pm.0076$ \\
+YOLOv8n & Geometric TTA (4-view) & $0.0817\pm.0005$ & $0.0543\pm.0040$ & $0.0279\pm.0001$ & $0.9256\pm.0002$ & $0.6347\pm.0059$ & $\mathbf{0.0810\pm.0004}$ & $0.0431\pm.0022$ & $\mathbf{0.0248\pm.0004}$ & $\mathbf{0.9043\pm.0013}$ & $\mathbf{0.5673\pm.0109}$ \\
+YOLOv8n & \textbf{Enhancement (4-view, ours)} & $0.0804\pm.0005$ & $0.0281\pm.0030$ & $0.0300\pm.0004$ & $0.9171\pm.0021$ & $0.6616\pm.0063$ & $0.0862\pm.0003$ & $0.0380\pm.0006$ & $0.0265\pm.0001$ & $0.8927\pm.0008$ & $0.5235\pm.0036$ \\
+YOLOv8n & Hybrid (7-view) & $0.0838\pm.0006$ & $0.0424\pm.0017$ & $0.0302\pm.0003$ & $0.9139\pm.0012$ & $0.6133\pm.0053$ & $0.0851\pm.0006$ & $0.0473\pm.0011$ & $0.0261\pm.0004$ & $0.8984\pm.0012$ & $0.5462\pm.0037$ \\
+YOLOv8n & Proposed Full (Enh+OOD) & $0.0814\pm.0009$ & $\mathbf{0.0244\pm.0022}$ & $0.0296\pm.0003$ & $0.9181\pm.0014$ & $0.6398\pm.0076$ & $0.0851\pm.0008$ & $0.0308\pm.0040$ & $0.0266\pm.0003$ & $0.8929\pm.0010$ & $0.5211\pm.0020$ \\
+YOLOv8n & Proposed Full (Hyb+OOD) & $0.0823\pm.0003$ & $0.0379\pm.0038$ & $0.0295\pm.0002$ & $0.9179\pm.0006$ & $0.6133\pm.0047$ & $0.0840\pm.0010$ & $0.0394\pm.0026$ & $0.0250\pm.0003$ & $0.9006\pm.0013$ & $0.5384\pm.0057$ \\
+\midrule
+YOLO11n & Raw YOLO & 0.0817 & 0.1350 & 0.0164 & 0.9306 & 0.5917 & 0.1143 & 0.2011 & 0.0212 & 0.8608 & 0.3636 \\
+YOLO11n & Calibrated YOLO & 0.0653 & 0.0315 & 0.0164 & 0.9306 & 0.5917 & 0.0755 & 0.0491 & 0.0212 & 0.8608 & 0.3636 \\
+YOLO11n & MetaDetect (1-view) & $0.0719\pm.0004$ & $0.0375\pm.0051$ & $0.0202\pm.0010$ & $0.9113\pm.0025$ & $0.5881\pm.0090$ & $0.0734\pm.0005$ & $0.0345\pm.0016$ & $0.0236\pm.0010$ & $0.8516\pm.0029$ & $0.3601\pm.0107$ \\
+YOLO11n & Geometric TTA (4-view) & $\mathbf{0.0592\pm.0004}$ & $\mathbf{0.0231\pm.0028}$ & $\mathbf{0.0136\pm.0001}$ & $\mathbf{0.9481\pm.0007}$ & $\mathbf{0.6547\pm.0056}$ & $\mathbf{0.0642\pm.0003}$ & $0.0203\pm.0019$ & $\mathbf{0.0174\pm.0006}$ & $\mathbf{0.8922\pm.0010}$ & $\mathbf{0.4630\pm.0025}$ \\
+YOLO11n & \textbf{Enhancement (4-view, ours)} & $0.0689\pm.0007$ & $0.0504\pm.0027$ & $0.0146\pm.0001$ & $0.9405\pm.0006$ & $0.6016\pm.0058$ & $0.0682\pm.0004$ & $\mathbf{0.0117\pm.0013}$ & $0.0192\pm.0002$ & $0.8709\pm.0013$ & $0.3932\pm.0089$ \\
+YOLO11n & Hybrid (7-view) & $0.0661\pm.0006$ & $0.0414\pm.0017$ & $0.0147\pm.0002$ & $0.9401\pm.0011$ & $0.6169\pm.0045$ & $0.0656\pm.0004$ & $0.0148\pm.0024$ & $0.0185\pm.0003$ & $0.8816\pm.0015$ & $0.4343\pm.0082$ \\
+YOLO11n & Proposed Full (Enh+OOD) & $0.0679\pm.0006$ & $0.0316\pm.0022$ & $0.0174\pm.0002$ & $0.9233\pm.0013$ & $0.6155\pm.0117$ & $0.0697\pm.0004$ & $0.0256\pm.0034$ & $0.0186\pm.0004$ & $0.8754\pm.0027$ & $0.4133\pm.0070$ \\
+YOLO11n & Proposed Full (Hyb+OOD) & $0.0634\pm.0006$ & $0.0268\pm.0040$ & $0.0158\pm.0004$ & $0.9348\pm.0017$ & $0.6213\pm.0080$ & $0.0657\pm.0006$ & $0.0165\pm.0030$ & $0.0177\pm.0006$ & $0.8872\pm.0014$ & $0.4496\pm.0064$ \\
+\bottomrule
+\end{tabular}}
+\end{table*}
+
+\textbf{Paired scene-clustered bootstrap (5{,}000 samples):} On external HRSID, \emph{Enhancement 4-view} significantly outperforms Calibrated YOLO on both detectors---YOLOv8n: Brier $\Delta=-0.0040$ ($[-0.0066,-0.0014]$), Error AUPRC $\Delta=+0.0470$ ($[+0.0138,+0.0804]$); YOLO11n: Brier $\Delta=-0.0073$ ($[-0.0125,-0.0023]$), AUROC $\Delta=+0.0107$ ($[+0.0005,+0.0211]$). \emph{Proposed Full (Hyb+OOD)} significantly outperforms single-view MetaDetect on HRSID across both detectors (YOLO11n: Brier $\Delta=-0.0079$, AUROC $\Delta=+0.0360$, Error AUPRC $\Delta=+0.0919$, all 95\% CIs excluding zero). Crucially, \textbf{Geometric TTA consistently outperforms enhancement views on cross-domain error ranking} (HRSID AUROC $\Delta=-0.0118$ on YOLOv8n and $-0.0210$ on YOLO11n for Enh.\ vs.\ TTA), whereas \textbf{enhancement consistency consistently achieves tighter cross-domain probability calibration} (HRSID ECE: $0.0117$ vs.\ $0.0203$ on YOLO11n; $0.0380$ vs.\ $0.0431$ on YOLOv8n).
+
+\subsection{Out-of-Distribution Detection Across Both Architectures}
+Table~\ref{tab:ood} demonstrates that classical pixel-statistic Isolation Forest fails to separate external HRSID or pure background from SSDD (AUROC $\le 0.5913$, $0.0\%$ flagged). In contrast, training-free SPPF backbone-embedding cosine-$k$NN achieves \textbf{0.9663 AUROC} on pure background ($75.0\%$ flagged) and \textbf{0.8851 AUROC} on HRSID ($38.7\%$ flagged) with YOLO11n, and \textbf{0.8202 AUROC} (Hybrid OOD) on YOLOv8n HRSID while keeping SSDD in-domain false flagging at $3.88\%$--$6.03\%$.
+
+\begin{table}[t]
+\centering
+\caption{OOD Detection AUROC (and Flag Rate \%) vs.\ In-Domain SSDD Test}
+\label{tab:ood}
+\begin{tabular}{llcccc}
+\toprule
+Det. & OOD Set & IF v1 & IF v2 & Emb.\ $k$NN & Hybrid \\
+\midrule
+v8n & HRSID (1{,}961) & 0.580 (0.0\%) & 0.530 (0.0\%) & 0.792 (\textbf{52.4\%}) & \textbf{0.820} (46.1\%) \\
+v8n & Backgr.\ (400) & 0.591 (0.0\%) & 0.519 (0.0\%) & \textbf{0.920} (\textbf{60.8\%}) & 0.877 (56.5\%) \\
+\midrule
+11n & HRSID (1{,}961) & 0.580 (0.0\%) & 0.530 (0.0\%) & \textbf{0.885} (\textbf{38.7\%}) & 0.829 (30.1\%) \\
+11n & Backgr.\ (400) & 0.591 (0.0\%) & 0.519 (0.0\%) & \textbf{0.966} (\textbf{75.0\%}) & 0.949 (70.5\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{../results/q1_upgrade/fig_q1_ood_auroc_two_detectors.png}
+\caption{OOD AUROC across both detectors (YOLOv8n and YOLO11n) comparing pixel-statistic Isolation Forest against training-free SPPF backbone-embedding cosine-$k$NN and Hybrid OOD.}
+\label{fig:ood_two}
+\end{figure}
+
+\subsection{Background False Alarms, Severe Degradations, and Latency}
+On the $400$ ship-free HRSID background images ($62$ YOLOv8n false alarms across $51$ images), v2 consistency models increased false-alarm flagging from $72.58\%$ (raw/calibrated YOLO) to $75.81\%$ (\texttt{B\_v2}) and $82.26\%$ (\texttt{LogReg\_v2}). Removing global brightness from the v2 geometry+consistency model completely eliminated the v1 severe-darkening collapse ($20.0\% \rightarrow \mathbf{84.78\%}$ error recall; severe blur $76.54\%$; severe noise $87.05\%$ for \texttt{B\_v2}).
+
+Measured on an RTX~3050 Laptop GPU with single-thread Random Forest inference (\texttt{n\_jobs=1}): YOLOv8n baseline takes $12.38$~ms/img; 4-view Enhancement takes $49.75$~ms/img; 4-view Geometric TTA takes $48.27$~ms/img; Hybrid 7-view takes $85.64$~ms/img; RF scoring takes $15.03$~ms/img; SHAP takes $0.56$~ms/img---totaling \textbf{65.34~ms/img (15.3~FPS)} at $64.45$~MB peak VRAM (YOLO11n total: $79.53$~ms/img, $65.41$~MB VRAM).
+
+\section{Discussion and Limitations}
+Two nuances merit emphasis for practitioners: (1)~Unlike single-view MetaDetect or raw confidence, multi-view consistency exposes fragile predictions under sensor shift. While geometric TTA provides the strongest error ranking, enhancement views offer complementary calibration gains---explaining why hybrid/ensemble designs achieve favorable operating trade-offs. (2)~Box-level reliability estimation cannot recover completely missed ships (false negatives: $2{,}499/5{,}916$ on zero-shot HRSID with YOLOv8n); pairing reliability warnings with image-level backbone-embedding OOD alerts warns operators when the scene itself lies outside training support. Future work should expand reliability training with multi-fold out-of-fold detector predictions and extend evaluation to calibrated linear $\sigma^0$ radar products.
+
+\section{Conclusion}
+Through controlled, dual-architecture experiments across SSDD, external HRSID, $400$ ship-free background scenes, and severe degradations, we demonstrated that multi-view consistency significantly improves cross-domain SAR reliability over calibrated confidence and MetaDetect-style baselines, with enhancement consistency excelling at calibration (HRSID ECE down to $0.0117$) and geometric TTA excelling at ranking (AUROC up to $0.9043$). Training-free SPPF backbone-embedding cosine-$k$NN substantially outperforms pixel-statistic Isolation Forest for OOD detection (up to $0.9663$ AUROC), enabling real-time ($15.3$~FPS), SHAP-explained verification warnings on modest laptop GPUs.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

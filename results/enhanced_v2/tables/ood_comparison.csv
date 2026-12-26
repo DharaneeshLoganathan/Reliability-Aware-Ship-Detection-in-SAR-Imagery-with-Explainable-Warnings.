@@ -1,0 +1,8 @@
+dataset,images,if_v1_unscaled_pct,if_v2_scaled_6feat_pct,yolo_emb_knn_pct
+val,90,5.56,5.56,5.56
+test,232,1.72,1.72,6.03
+hrsid,1961,0.0,0.0,52.42
+background,400,0.0,0.0,60.75
+SSDD_darkening_severe,232,0.0,7.76,46.55
+SSDD_blur_severe,232,0.43,3.45,55.6
+SSDD_noise_severe,232,5.17,7.76,3.02

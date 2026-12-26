@@ -1,0 +1,17 @@
+{
+  "model": "YOLO11n",
+  "elapsed_seconds": 1456.75,
+  "best_weights": "A:\\Project phase 2\\models\\baseline_yolo11n.pt",
+  "ssdd_test": {
+    "precision": 0.9552373045198984,
+    "recall": 0.9380237968995274,
+    "mAP50": 0.9826952068918933,
+    "mAP50_95": 0.7179189170025502
+  },
+  "hrsid_external": {
+    "precision": 0.8457230583236949,
+    "recall": 0.5848546315077755,
+    "mAP50": 0.7035737704205377,
+    "mAP50_95": 0.4722022568238634
+  }
+}

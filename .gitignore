@@ -1,80 +1,27 @@
-# Python
+# Python & virtual environments
+.venv/
+.venv-1/
+.venv-2/
 __pycache__/
 *.py[cod]
 *$py.class
-*.egg-info/
 .pytest_cache/
-.venv/
-venv/
 
-# Large datasets (track structure/README only)
-datasets/SSDD/*
-datasets/HRSID/*
-datasets/background/*
-datasets/processed/*
-!datasets/README.md
-!datasets/data.yaml
+# Raw & processed datasets (download from official SSDD/HRSID releases)
+dataset/
+processed_dataset/
 
-# Trained model weights & large binaries
-models/*.pt
-models/*.pth
-models/*.onnx
-models/*.pkl
-models/*.joblib
-runs/
-*.pt
+# Copyrighted reference PDFs (keep locally only)
+Research Papers/
 
-# Generated heavy outputs
-results/predictions/*
-results/graphs/*.png
-results/graphs/*.pdf
-results/explanations/*
-!results/predictions/.gitkeep
-!results/metrics/.gitkeep
-!results/tables/.gitkeep
-!results/graphs/.gitkeep
-!results/explanations/.gitkeep
+# Redundant intermediate training runs & generic base weights
+results/training/baseline_full2/
+results/training/baseline_trial/
+yolov8n.pt
+yolo11n.pt
 
 # OS & editor
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-
-# SAR project: do not commit raw datasets or Python environments
-dataset/
-datasets/
-processed_dataset/
-.venv/
-.venv-*/
-venv/
-__pycache__/
-*.py[cod]
-*.cache
-.pytest_cache/
-.mypy_cache/
-.env
-.env.*
-!.env.example
-*.secret
-*.pem
-*.key
-.vscode/
-.idea/
-*.zip
-*.rar
-*.7z
-*.tar.gz
-*.ipynb_checkpoints
-runs/
-# Intermediate/duplicated checkpoint weights
-yolov8n.pt
-results/training/**/weights/
-
-
-# Explicit tracked V1 artifacts; keep other checkpoints ignored.
-!models/baseline_yolov8n.pt
-!models/ablation_models.pkl
-!models/confidence_calibrator.pkl
-!models/isolation_forest.pkl
-!models/reliability_model.pkl

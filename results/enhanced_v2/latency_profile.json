@@ -1,0 +1,11 @@
+{
+  "device": "0",
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "images_profiled": 40,
+  "baseline_1x_yolo_ms": 26.37,
+  "enhanced_4view_total_ms": 69.37,
+  "rf_scoring_ms_per_img": 40.69,
+  "shap_explain_ms_per_img": 0.61,
+  "peak_gpu_vram_mb": 32.41,
+  "complete_system_ms": 110.67
+}

@@ -1,0 +1,2 @@
+device,gpu_name,images_profiled,baseline_1x_yolo_ms,enhanced_4view_total_ms,rf_scoring_ms_per_img,shap_explain_ms_per_img,peak_gpu_vram_mb,complete_system_ms
+0,NVIDIA GeForce RTX 3050 Laptop GPU,40,26.37,69.37,40.69,0.61,32.41,110.67

@@ -1,0 +1,308 @@
+{
+  "runtime_seconds": 131.35,
+  "device": "0",
+  "latency": {
+    "device": "0",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "images_profiled": 40,
+    "baseline_1x_yolo_ms": 26.37,
+    "enhanced_4view_total_ms": 69.37,
+    "rf_scoring_ms_per_img": 40.69,
+    "shap_explain_ms_per_img": 0.61,
+    "peak_gpu_vram_mb": 32.41,
+    "complete_system_ms": 110.67
+  },
+  "ood_comparison": [
+    {
+      "dataset": "val",
+      "images": 90,
+      "if_v1_unscaled_pct": 5.56,
+      "if_v2_scaled_6feat_pct": 5.56,
+      "yolo_emb_knn_pct": 5.56
+    },
+    {
+      "dataset": "test",
+      "images": 232,
+      "if_v1_unscaled_pct": 1.72,
+      "if_v2_scaled_6feat_pct": 1.72,
+      "yolo_emb_knn_pct": 6.03
+    },
+    {
+      "dataset": "hrsid",
+      "images": 1961,
+      "if_v1_unscaled_pct": 0.0,
+      "if_v2_scaled_6feat_pct": 0.0,
+      "yolo_emb_knn_pct": 52.42
+    },
+    {
+      "dataset": "background",
+      "images": 400,
+      "if_v1_unscaled_pct": 0.0,
+      "if_v2_scaled_6feat_pct": 0.0,
+      "yolo_emb_knn_pct": 60.75
+    },
+    {
+      "dataset": "SSDD_darkening_severe",
+      "images": 232,
+      "if_v1_unscaled_pct": 0.0,
+      "if_v2_scaled_6feat_pct": 7.76,
+      "yolo_emb_knn_pct": 46.55
+    },
+    {
+      "dataset": "SSDD_blur_severe",
+      "images": 232,
+      "if_v1_unscaled_pct": 0.43,
+      "if_v2_scaled_6feat_pct": 3.45,
+      "yolo_emb_knn_pct": 55.6
+    },
+    {
+      "dataset": "SSDD_noise_severe",
+      "images": 232,
+      "if_v1_unscaled_pct": 5.17,
+      "if_v2_scaled_6feat_pct": 7.76,
+      "yolo_emb_knn_pct": 3.02
+    }
+  ],
+  "bootstrap_comparisons": [
+    {
+      "dataset": "SSDD",
+      "groups": 230,
+      "ref": "s_Cal_YOLO",
+      "new": "s_LogReg_v2_cons_geom",
+      "brier_ref": 0.07660066952144434,
+      "brier_new": 0.08666275463470477,
+      "brier_diff": 0.010062085113260427,
+      "brier_ci_low": 0.00398247498410511,
+      "brier_ci_high": 0.017130074818271633,
+      "auroc_ref": 0.9349266702878869,
+      "auroc_new": 0.9188846641318125,
+      "auroc_diff": -0.01604200615607443,
+      "auroc_ci_low": -0.028157988454041192,
+      "auroc_ci_high": -0.005147875424997101
+    },
+    {
+      "dataset": "HRSID",
+      "groups": 135,
+      "ref": "s_Cal_YOLO",
+      "new": "s_LogReg_v2_cons_geom",
+      "brier_ref": 0.09010087753619618,
+      "brier_new": 0.08734524658926297,
+      "brier_diff": -0.0027556309469332074,
+      "brier_ci_low": -0.005646211503845583,
+      "brier_ci_high": 0.000449744266478936,
+      "auroc_ref": 0.8864313637308086,
+      "auroc_new": 0.8895568683667076,
+      "auroc_diff": 0.0031255046358990013,
+      "auroc_ci_low": -0.0026052947889969175,
+      "auroc_ci_high": 0.008729609407644931
+    },
+    {
+      "dataset": "SSDD",
+      "groups": 230,
+      "ref": "s_Cal_YOLO",
+      "new": "s_C_v2_cons_plus_geom",
+      "brier_ref": 0.07660066952144434,
+      "brier_new": 0.07985310704519356,
+      "brier_diff": 0.0032524375237492215,
+      "brier_ci_low": -0.004298050007501163,
+      "brier_ci_high": 0.01045072423304246,
+      "auroc_ref": 0.9349266702878869,
+      "auroc_new": 0.9199529241354336,
+      "auroc_diff": -0.014973746152453282,
+      "auroc_ci_low": -0.027501611427139538,
+      "auroc_ci_high": -0.002585825352692761
+    },
+    {
+      "dataset": "HRSID",
+      "groups": 135,
+      "ref": "s_Cal_YOLO",
+      "new": "s_C_v2_cons_plus_geom",
+      "brier_ref": 0.09010087753619618,
+      "brier_new": 0.08573931265490349,
+      "brier_diff": -0.00436156488129269,
+      "brier_ci_low": -0.006930701365933294,
+      "brier_ci_high": -0.0019406889705736263,
+      "auroc_ref": 0.8864313637308086,
+      "auroc_new": 0.893560887266338,
+      "auroc_diff": 0.007129523535529425,
+      "auroc_ci_low": -0.00025223711032419655,
+      "auroc_ci_high": 0.013948614508412439
+    },
+    {
+      "dataset": "SSDD",
+      "groups": 230,
+      "ref": "s_Cal_YOLO",
+      "new": "s_B_v2_fixed_consistency",
+      "brier_ref": 0.07660066952144434,
+      "brier_new": 0.07708320118202494,
+      "brier_diff": 0.0004825316605805985,
+      "brier_ci_low": -0.004582050711630481,
+      "brier_ci_high": 0.00516854683758754,
+      "auroc_ref": 0.9349266702878869,
+      "auroc_new": 0.9245971392359223,
+      "auroc_diff": -0.010329531051964547,
+      "auroc_ci_low": -0.0230592671955471,
+      "auroc_ci_high": 0.0009604744709356096
+    },
+    {
+      "dataset": "HRSID",
+      "groups": 135,
+      "ref": "s_Cal_YOLO",
+      "new": "s_B_v2_fixed_consistency",
+      "brier_ref": 0.09010087753619618,
+      "brier_new": 0.09310310696193487,
+      "brier_diff": 0.0030022294257386895,
+      "brier_ci_low": 0.00021122392426581492,
+      "brier_ci_high": 0.005689400749195633,
+      "auroc_ref": 0.8864313637308086,
+      "auroc_new": 0.8842301178278321,
+      "auroc_diff": -0.002201245902976434,
+      "auroc_ci_low": -0.008113032654750846,
+      "auroc_ci_high": 0.003723960843526714
+    }
+  ],
+  "background_v2": [
+    {
+      "model": "Raw_YOLO",
+      "threshold": 0.576,
+      "total_bg_fp": 62,
+      "flagged_fp": 45,
+      "flag_rate_pct": 72.58
+    },
+    {
+      "model": "Cal_YOLO",
+      "threshold": 0.7585,
+      "total_bg_fp": 62,
+      "flagged_fp": 45,
+      "flag_rate_pct": 72.58
+    },
+    {
+      "model": "B_v2_fixed_consistency",
+      "threshold": 0.7597,
+      "total_bg_fp": 62,
+      "flagged_fp": 47,
+      "flag_rate_pct": 75.81
+    },
+    {
+      "model": "C_v2_cons_plus_geom",
+      "threshold": 0.7432,
+      "total_bg_fp": 62,
+      "flagged_fp": 44,
+      "flag_rate_pct": 70.97
+    },
+    {
+      "model": "LogReg_v2_cons_geom",
+      "threshold": 0.8449,
+      "total_bg_fp": 62,
+      "flagged_fp": 51,
+      "flag_rate_pct": 82.26
+    }
+  ],
+  "severe_degradation_v2": [
+    {
+      "condition": "darkening_severe",
+      "model": "Raw_YOLO",
+      "error_recall_pct": 82.61,
+      "brier": 0.1081,
+      "auroc": 0.8954
+    },
+    {
+      "condition": "blur_severe",
+      "model": "Raw_YOLO",
+      "error_recall_pct": 72.84,
+      "brier": 0.1205,
+      "auroc": 0.8753
+    },
+    {
+      "condition": "noise_severe",
+      "model": "Raw_YOLO",
+      "error_recall_pct": 79.14,
+      "brier": 0.1104,
+      "auroc": 0.9129
+    },
+    {
+      "condition": "darkening_severe",
+      "model": "Cal_YOLO",
+      "error_recall_pct": 82.61,
+      "brier": 0.071,
+      "auroc": 0.8954
+    },
+    {
+      "condition": "blur_severe",
+      "model": "Cal_YOLO",
+      "error_recall_pct": 72.84,
+      "brier": 0.1007,
+      "auroc": 0.8753
+    },
+    {
+      "condition": "noise_severe",
+      "model": "Cal_YOLO",
+      "error_recall_pct": 79.14,
+      "brier": 0.0951,
+      "auroc": 0.9129
+    },
+    {
+      "condition": "darkening_severe",
+      "model": "B_v2_fixed_consistency",
+      "error_recall_pct": 82.61,
+      "brier": 0.0699,
+      "auroc": 0.9
+    },
+    {
+      "condition": "blur_severe",
+      "model": "B_v2_fixed_consistency",
+      "error_recall_pct": 75.31,
+      "brier": 0.1014,
+      "auroc": 0.8616
+    },
+    {
+      "condition": "noise_severe",
+      "model": "B_v2_fixed_consistency",
+      "error_recall_pct": 87.05,
+      "brier": 0.0908,
+      "auroc": 0.9198
+    },
+    {
+      "condition": "darkening_severe",
+      "model": "C_v2_cons_plus_geom",
+      "error_recall_pct": 84.78,
+      "brier": 0.0655,
+      "auroc": 0.8963
+    },
+    {
+      "condition": "blur_severe",
+      "model": "C_v2_cons_plus_geom",
+      "error_recall_pct": 76.54,
+      "brier": 0.1037,
+      "auroc": 0.8609
+    },
+    {
+      "condition": "noise_severe",
+      "model": "C_v2_cons_plus_geom",
+      "error_recall_pct": 84.89,
+      "brier": 0.0943,
+      "auroc": 0.9133
+    },
+    {
+      "condition": "darkening_severe",
+      "model": "LogReg_v2_cons_geom",
+      "error_recall_pct": 73.91,
+      "brier": 0.0709,
+      "auroc": 0.8705
+    },
+    {
+      "condition": "blur_severe",
+      "model": "LogReg_v2_cons_geom",
+      "error_recall_pct": 80.25,
+      "brier": 0.1042,
+      "auroc": 0.8722
+    },
+    {
+      "condition": "noise_severe",
+      "model": "LogReg_v2_cons_geom",
+      "error_recall_pct": 84.89,
+      "brier": 0.0975,
+      "auroc": 0.9173
+    }
+  ]
+}
